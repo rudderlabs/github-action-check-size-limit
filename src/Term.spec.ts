@@ -2,7 +2,13 @@ import '@jest/globals';
 import { exec, ExecOptions } from '@actions/exec';
 import Term from './Term';
 
-jest.mock('@actions/exec');
+jest.mock(
+  '@actions/exec',
+  () => ({
+    exec: jest.fn(),
+  }),
+  { virtual: true },
+);
 
 const mockedExec = exec as jest.MockedFunction<typeof exec>;
 

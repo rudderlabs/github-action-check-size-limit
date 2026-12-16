@@ -7,7 +7,7 @@ module.exports = {
   testMatch: ["**/*.spec.ts"],
   testRunner: "jest-circus/runner",
   transform: {
-    "^.+\\.ts$": "ts-jest"
+    "^.+\\.ts$": ["ts-jest", { tsconfig: { module: "commonjs", moduleResolution: "node10" } }]
   },
   verbose: true
 };

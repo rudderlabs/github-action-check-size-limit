@@ -7,12 +7,19 @@ updates:
     open-pull-requests-limit: 10
     cooldown:
       default-days: 7
+      exclude:
+        - "rudderlabs/*"
     groups:
-      github-actions-minor-patch:
+      github-actions-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+      github-actions:
         applies-to: version-updates
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
+        patterns:
+          - "*"
     labels: ["dependencies", "github-actions"]
+
   - package-ecosystem: "npm"
     directory: "/"
     schedule:
@@ -20,9 +27,48 @@ updates:
     open-pull-requests-limit: 10
     cooldown:
       default-days: 7
+      exclude:
+        - "@rudderlabs/*"
+        - "@rudderstack/*"
     groups:
-      npm-minor-patch:
+      npm-security:
+        applies-to: security-updates
+        patterns:
+          - "*"
+      npm-actions:
         applies-to: version-updates
-        patterns: ["*"]
-        update-types: ["minor", "patch"]
+        patterns:
+          - "@actions/*"
+      npm-size-limit:
+        applies-to: version-updates
+        patterns:
+          - "size-limit"
+          - "@size-limit/*"
+      npm-eslint:
+        applies-to: version-updates
+        patterns:
+          - "eslint"
+          - "@eslint/*"
+          - "eslint-*"
+          - "typescript-eslint"
+          - "@typescript-eslint/*"
+      npm-jest:
+        applies-to: version-updates
+        patterns:
+          - "jest"
+          - "jest-*"
+          - "ts-jest"
+          - "@types/jest"
+      npm-production:
+        applies-to: version-updates
+        dependency-type: "production"
+        update-types:
+          - "minor"
+          - "patch"
+      npm-development:
+        applies-to: version-updates
+        dependency-type: "development"
+        update-types:
+          - "minor"
+          - "patch"
     labels: ["dependencies", "nodejs"]

@@ -4,41 +4,53 @@ const mockGetInput = jest.fn();
 const mockSetFailed = jest.fn();
 const mockExecSizeLimit = jest.fn();
 
-jest.mock('@actions/core', () => ({
-  getInput: (name: string) => mockGetInput(name),
-  setFailed: (message: string) => mockSetFailed(message),
-}));
+jest.mock(
+  '@actions/core',
+  () => ({
+    getInput: (name: string) => mockGetInput(name),
+    setFailed: (message: string) => mockSetFailed(message),
+  }),
+  { virtual: true },
+);
 
-jest.mock('@actions/exec', () => ({
-  exec: async () => 0,
-}));
+jest.mock(
+  '@actions/exec',
+  () => ({
+    exec: async () => 0,
+  }),
+  { virtual: true },
+);
 
 // markdown-table ships as ESM only, which jest does not transform here
 jest.mock('markdown-table', () => ({
   markdownTable: (rows: string[][]) => JSON.stringify(rows),
 }));
 
-jest.mock('@actions/github', () => ({
-  context: {
-    payload: {
-      pull_request: {
-        number: 1,
-        base: { sha: 'base-sha' },
-        head: { sha: 'head-sha' },
+jest.mock(
+  '@actions/github',
+  () => ({
+    context: {
+      payload: {
+        pull_request: {
+          number: 1,
+          base: { sha: 'base-sha' },
+          head: { sha: 'head-sha' },
+        },
       },
+      repo: { owner: 'rudderlabs', repo: 'github-action-check-size-limit' },
     },
-    repo: { owner: 'rudderlabs', repo: 'github-action-check-size-limit' },
-  },
-  getOctokit: () => ({
-    paginate: async (): Promise<unknown[]> => [],
-    rest: {
-      issues: {
-        createComment: async (): Promise<void> => undefined,
-        updateComment: async (): Promise<void> => undefined,
+    getOctokit: () => ({
+      paginate: async (): Promise<unknown[]> => [],
+      rest: {
+        issues: {
+          createComment: async (): Promise<void> => undefined,
+          updateComment: async (): Promise<void> => undefined,
+        },
       },
-    },
+    }),
   }),
-}));
+  { virtual: true },
+);
 
 jest.mock('./Term', () => ({
   __esModule: true,
