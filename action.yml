@@ -36,5 +36,5 @@ inputs:
     default: "npx size-limit --json"
     description: "The script used to generate size-limit results"
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'dist/index.js'
